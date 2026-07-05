@@ -158,11 +158,12 @@
     .hero-hed {
       font-size: clamp(30px, 4.3vw, 52px); font-weight: 800;
       line-height: 1.12; letter-spacing: 0.01em; text-transform: uppercase;
-      margin-bottom: 26px;
+      margin-bottom: 26px; text-wrap: balance;
     }
     .hero-hed .row { display: block; overflow: hidden; padding-bottom: .12em; margin-bottom: -.06em; }
     .hero-hed .row.sub-line { margin-top: .3em; }
-    .hero-hed .row > span { display: block; white-space: nowrap; transform: translateY(110%); animation: lineUp .9s var(--ease) forwards; }
+    .hero-hed .row > span { display: block; transform: translateY(110%); animation: lineUp .9s var(--ease) forwards; }
+    .hero-hed .row.sub-line > span { white-space: nowrap; }
     .hero-hed .row:nth-child(1) > span { animation-delay: .15s; }
     .hero-hed .row:nth-child(2) > span { animation-delay: .27s; }
     .hero-hed .row.sub-line { font-size: .82em; letter-spacing: .01em; }
@@ -471,7 +472,7 @@
     }
     @media (max-width: 760px) {
       .hero-hed { font-size: clamp(26px, 7vw, 40px); }
-      .hero-hed .row > span { white-space: normal; }
+      .hero-hed .row.sub-line > span { white-space: normal; }
     }
     @media (max-width: 600px) {
       .effort-col { padding: 30px 22px; }
@@ -508,7 +509,7 @@
       <div class="hero-center">
         <div class="hero-badge"><span class="dot"></span>For B2B Companies Over $1 Million In Annual Revenue</div>
         <h1 class="hero-hed">
-          <span class="row"><span>Performance Based Lead Generation</span></span>
+          <span class="row"><span>We Will Book You Qualified Meetings Every Month On A Performance-Basis</span></span>
           <span class="row sub-line"><span>Pay Per Qualified &amp; Shown Sales Meeting</span></span>
         </h1>
         <p class="hero-sub">If you decide not to take any meeting for any reason, <strong>you don't pay</strong> — fully on a month to month basis.</p>
