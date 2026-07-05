@@ -67,7 +67,6 @@
     @keyframes lineUp { from { transform: translateY(110%); } to { transform: translateY(0); } }
     @keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes pulse { 0%,100% { opacity: 1; box-shadow: 0 0 0 0 rgba(13,13,12,.35); } 50% { opacity: .55; box-shadow: 0 0 0 5px rgba(13,13,12,0); } }
-    @keyframes feedIn { from { opacity: 0; transform: translateY(-14px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
     /* ════════ REVEAL ════════ */
     .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
@@ -126,8 +125,8 @@
     /* ════════ HERO ════════ */
     #hero {
       min-height: 100vh; position: relative; overflow: hidden;
-      padding: 156px 40px 90px;
-      display: flex; align-items: center;
+      padding: 120px 40px 96px;
+      display: flex; align-items: flex-start;
       border-bottom: 1px solid var(--ink);
     }
     .hero-dots {
@@ -142,45 +141,46 @@
       pointer-events: none; user-select: none; mix-blend-mode: multiply;
       transform: rotate(-6deg);
     }
-    .hero-layout {
-      display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,.9fr);
-      gap: 72px; align-items: center; position: relative; z-index: 1;
+    .hero-center {
+      position: relative; z-index: 1;
+      max-width: 900px; margin: 0 auto; width: 100%;
+      display: flex; flex-direction: column; align-items: center; text-align: center;
     }
     .hero-badge {
       display: inline-flex; align-items: center; gap: 10px;
       font-family: var(--mono); font-size: 11px; font-weight: 500;
       letter-spacing: .2em; text-transform: uppercase; color: var(--ink);
       border: 1px solid var(--ink); border-radius: 100px;
-      padding: 8px 18px; margin-bottom: 36px;
+      padding: 8px 18px; margin-bottom: 30px;
       opacity: 0; animation: fadeUp .8s var(--ease) .1s forwards;
     }
     .hero-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ink); animation: pulse 2s infinite; }
     .hero-hed {
-      font-size: clamp(54px, 7.2vw, 108px); font-weight: 800;
-      line-height: .92; letter-spacing: -0.045em; text-transform: uppercase;
-      margin-bottom: 32px;
+      font-size: clamp(34px, 4.6vw, 62px); font-weight: 800;
+      line-height: .98; letter-spacing: -0.035em; text-transform: uppercase;
+      margin-bottom: 26px; text-wrap: balance;
     }
     .hero-hed .row { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
     .hero-hed .row > span { display: block; transform: translateY(110%); animation: lineUp .9s var(--ease) forwards; }
     .hero-hed .row:nth-child(1) > span { animation-delay: .15s; }
     .hero-hed .row:nth-child(2) > span { animation-delay: .27s; }
-    .hero-hed .row:nth-child(3) > span { animation-delay: .39s; }
-    .hero-hed .boxed {
-      background: var(--ink); color: var(--paper);
-      display: inline-block; padding: 0 .12em; line-height: 1.02;
-    }
-    .hero-hed .ghost {
-      color: transparent;
-      -webkit-text-stroke: 1.5px var(--ink-faint);
-    }
+    .hero-hed .row.sub-line { font-size: .82em; letter-spacing: -.02em; }
     .hero-sub {
       font-size: 18px; line-height: 1.6; color: var(--ink-dim);
-      max-width: 440px; margin-bottom: 36px;
+      max-width: 560px; margin: 0 auto 40px;
       opacity: 0; animation: fadeUp .8s var(--ease) .5s forwards;
     }
     .hero-sub strong { color: var(--ink); font-weight: 650; }
+    .hero-vsl {
+      width: 100%; max-width: 760px; position: relative; aspect-ratio: 16/9;
+      border: 1.5px solid var(--ink); border-radius: 18px;
+      background: var(--black); overflow: hidden;
+      box-shadow: var(--hard); margin-bottom: 40px;
+      opacity: 0; animation: fadeUp 1s var(--ease) .58s forwards;
+    }
+    .hero-vsl iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
     .hero-cta-row {
-      display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap;
       opacity: 0; animation: fadeUp .8s var(--ease) .62s forwards;
     }
     .btn-primary {
@@ -199,74 +199,6 @@
       color: var(--ink-dim); display: flex; align-items: center; gap: 8px;
     }
     .hero-note::before { content: '✓'; color: var(--ink); font-weight: 600; }
-    .hero-stats {
-      display: flex; gap: 40px; margin-top: 52px; flex-wrap: wrap;
-      opacity: 0; animation: fadeUp .8s var(--ease) .74s forwards;
-    }
-    .hstat .hstat-num {
-      font-weight: 800; font-size: 34px; letter-spacing: -.02em; line-height: 1;
-      color: var(--ink); margin-bottom: 6px;
-    }
-    .hstat .hstat-lab { font-family: var(--mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-faint); }
-
-    /* ── VSL ── */
-    #vsl { padding: 90px 40px; }
-    .vsl-wrap { max-width: 860px; margin: 0 auto; text-align: center; }
-    .vsl-frame {
-      position: relative; width: 100%; aspect-ratio: 16/9;
-      border: 1.5px solid var(--ink); border-radius: 18px;
-      background: var(--black); overflow: hidden;
-      box-shadow: var(--hard); margin-top: 36px;
-    }
-    .vsl-frame iframe {
-      position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
-    }
-    @media (max-width: 768px) {
-      #vsl { padding: 64px 24px; }
-    }
-
-    /* ── live feed panel ── */
-    .feed-panel {
-      border: 1.5px solid var(--ink); border-radius: 18px;
-      background: #fdfcfa; overflow: hidden; position: relative;
-      box-shadow: var(--hard);
-      opacity: 0; animation: fadeUp 1s var(--ease) .55s forwards;
-    }
-    .feed-head {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 16px 20px; border-bottom: 1.5px solid var(--ink);
-    }
-    .feed-dots { display: flex; gap: 6px; }
-    .feed-dots i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--ink); display: block; }
-    .feed-dots i:first-child { background: var(--ink); }
-    .feed-title { font-family: var(--mono); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-dim); display: flex; align-items: center; gap: 8px; }
-    .feed-title .live { width: 6px; height: 6px; border-radius: 50%; background: var(--ink); animation: pulse 2s infinite; }
-    .feed-body { padding: 14px; display: flex; flex-direction: column; gap: 10px; min-height: 372px; }
-    .feed-item {
-      border: 1px solid var(--line); border-radius: 12px;
-      padding: 13px 16px; background: #fff;
-      display: flex; align-items: flex-start; gap: 12px;
-    }
-    .feed-item.enter { animation: feedIn .5s var(--ease); }
-    .feed-item.booked { background: var(--ink); border-color: var(--ink); }
-    .feed-ic {
-      width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 13px; border: 1px solid var(--line); color: var(--ink-dim);
-    }
-    .feed-item.booked .feed-ic { background: var(--paper); border-color: var(--paper); color: var(--ink); }
-    .feed-meta { font-family: var(--mono); font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 4px; }
-    .feed-item.booked .feed-meta { color: rgba(246,244,239,.65); }
-    .feed-text { font-size: 13.5px; line-height: 1.45; color: var(--ink-dim); }
-    .feed-text strong { color: var(--ink); font-weight: 650; }
-    .feed-item.booked .feed-text { color: rgba(246,244,239,.75); }
-    .feed-item.booked .feed-text strong { color: var(--paper); }
-    .feed-foot {
-      border-top: 1.5px solid var(--ink); padding: 12px 20px;
-      font-family: var(--mono); font-size: 9.5px; letter-spacing: .18em;
-      text-transform: uppercase; color: var(--ink-faint);
-      display: flex; justify-content: space-between;
-    }
 
     /* ════════ PROBLEM / SHIFT ════════ */
     #problem { padding: 110px 40px; border-bottom: 1px solid var(--ink); position: relative; overflow: hidden; }
@@ -515,8 +447,6 @@
 
     /* ════════ RESPONSIVE ════════ */
     @media (max-width: 1020px) {
-      .hero-layout { grid-template-columns: 1fr; gap: 56px; }
-      .feed-panel { max-width: 560px; }
       .problem-grid { grid-template-columns: 1fr; gap: 56px; }
     }
     @media (max-width: 900px) {
@@ -541,13 +471,12 @@
     @media (max-width: 600px) {
       .hero-hed { font-size: clamp(42px, 12vw, 60px); }
       .effort-col { padding: 30px 22px; }
-      .hero-stats { gap: 28px; }
-      .feed-panel, .effort-col.ours, .book-right, .cal-card.after { box-shadow: 5px 5px 0 var(--ink); }
+      .hero-vsl, .effort-col.ours, .book-right, .cal-card.after { box-shadow: 5px 5px 0 var(--ink); }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
       .hero-hed .row > span { transform: none; }
-      .hero-badge, .hero-sub, .hero-cta-row, .hero-stats, .feed-panel { opacity: 1; }
+      .hero-badge, .hero-sub, .hero-cta-row, .hero-vsl { opacity: 1; }
       .slot.booked { transform: scale(1); }
     }
   </style>
@@ -572,52 +501,19 @@
     <div class="hero-dots"></div>
     <img class="hero-mark" src="logo.png" alt="" aria-hidden="true">
     <div class="inner">
-      <div class="hero-layout">
-        <div>
-          <div class="hero-badge"><span class="dot"></span>B2B Outbound · Pay Per Meeting</div>
-          <h1 class="hero-hed">
-            <span class="row"><span>10 Qualified</span></span>
-            <span class="row"><span><span class="boxed">Meetings.</span></span></span>
-            <span class="row"><span class="ghost">Every Month.</span></span>
-          </h1>
-          <p class="hero-sub">Cold email outbound, run end to end. <strong>You only pay per meeting delivered.</strong></p>
-          <div class="hero-cta-row">
-            <a class="btn-primary" href="#book">Book a Discovery Call <span class="arrow">→</span></a>
-          </div>
-          <div class="hero-stats">
-            <div class="hstat">
-              <div class="hstat-num"><span id="count-meetings">0</span>+</div>
-              <div class="hstat-lab">Meetings / Month</div>
-            </div>
-            <div class="hstat">
-              <div class="hstat-num">$0</div>
-              <div class="hstat-lab">Retainer</div>
-            </div>
-            <div class="hstat">
-              <div class="hstat-num">100%</div>
-              <div class="hstat-lab">Done For You</div>
-            </div>
-          </div>
+      <div class="hero-center">
+        <div class="hero-badge"><span class="dot"></span>For B2B Companies Over $1 Million In Annual Revenue</div>
+        <h1 class="hero-hed">
+          <span class="row"><span>Performance Based Lead Generation</span></span>
+          <span class="row sub-line"><span>Pay Per Qualified &amp; Shown Sales Meeting</span></span>
+        </h1>
+        <p class="hero-sub">If you decide not to take any meeting for any reason, <strong>you don't pay</strong> — fully on a month to month basis.</p>
+        <div class="hero-vsl">
+          <iframe src="https://www.youtube.com/embed/BdBbVe6dbOA" title="AcroGrowth VSL" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
         </div>
-        <div class="feed-panel">
-          <div class="feed-head">
-            <div class="feed-dots"><i></i><i></i><i></i></div>
-            <div class="feed-title"><span class="live"></span>Outbound Engine</div>
-          </div>
-          <div class="feed-body" id="feed-body"></div>
-          <div class="feed-foot"><span>The motion, illustrated</span><span>ACR-OS v2</span></div>
+        <div class="hero-cta-row">
+          <a class="btn-primary" href="#book">Book a Discovery Call <span class="arrow">→</span></a>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- VSL -->
-  <section id="vsl">
-    <div class="vsl-wrap">
-      <div class="eyebrow reveal" style="justify-content:center;">Watch First</div>
-      <h2 class="section-hed reveal" style="margin-bottom:0;">See exactly how the <span class="hl-box">engine runs.</span></h2>
-      <div class="vsl-frame reveal d1">
-        <iframe src="https://www.youtube.com/embed/BdBbVe6dbOA" title="AcroGrowth — How It Works" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
       </div>
     </div>
   </section>
@@ -848,46 +744,6 @@
         ans.style.maxHeight = ans.scrollHeight + 'px';
       }
     }
-
-    // ── Hero counter ──
-    const counterEl = document.getElementById('count-meetings');
-    let counted = false;
-    function runCounter() {
-      if (counted) return; counted = true;
-      const target = 10, dur = 1200, t0 = performance.now();
-      (function tick(t) {
-        const p = Math.min((t - t0) / dur, 1);
-        counterEl.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
-        if (p < 1) requestAnimationFrame(tick);
-      })(t0);
-    }
-    setTimeout(runCounter, 800);
-
-    // ── Live feed simulation ──
-    const feedEvents = [
-      { type: 'sent',   meta: 'SEQUENCE · TOUCH 1',  text: 'Personalized opener sent to <strong>VP of Sales</strong> · SaaS, 120 ppl' },
-      { type: 'reply',  meta: 'REPLY · 09:42',        text: '"<strong>Interested</strong> — send over some times for next week."' },
-      { type: 'booked', meta: 'MEETING BOOKED',       text: '<strong>Tue 2:00 PM</strong> — Director of Ops · Logistics' },
-      { type: 'sent',   meta: 'SEQUENCE · FOLLOW-UP', text: 'Follow-up #2 queued for <strong>Head of Growth</strong> · Fintech' },
-      { type: 'reply',  meta: 'REPLY · 11:17',        text: '"This is timely — <strong>who else</strong> have you done this for?"' },
-      { type: 'booked', meta: 'MEETING BOOKED',       text: '<strong>Thu 10:30 AM</strong> — Founder · B2B Services' },
-      { type: 'sent',   meta: 'LIST · VERIFIED',      text: '<strong>ICP batch refreshed</strong> — titles, size & intent checked' },
-      { type: 'reply',  meta: 'REPLY · 15:03',        text: '"Saw your note — <strong>let\'s talk.</strong> Friday work?"' },
-      { type: 'booked', meta: 'MEETING BOOKED',       text: '<strong>Fri 1:15 PM</strong> — CEO · Manufacturing tech' },
-    ];
-    const icons = { sent: '↗', reply: '✉', booked: '✓' };
-    const feedBody = document.getElementById('feed-body');
-    let feedIdx = 0;
-    function pushFeed(animate) {
-      const ev = feedEvents[feedIdx % feedEvents.length]; feedIdx++;
-      const el = document.createElement('div');
-      el.className = 'feed-item' + (ev.type === 'booked' ? ' booked' : '') + (animate ? ' enter' : '');
-      el.innerHTML = '<div class="feed-ic">' + icons[ev.type] + '</div><div><div class="feed-meta">' + ev.meta + '</div><div class="feed-text">' + ev.text + '</div></div>';
-      feedBody.prepend(el);
-      while (feedBody.children.length > 4) feedBody.removeChild(feedBody.lastChild);
-    }
-    for (let i = 0; i < 4; i++) pushFeed(false);
-    setInterval(() => pushFeed(true), 2600);
 
     // ── Calendly init ──
     const calendlyInterval = setInterval(() => {
