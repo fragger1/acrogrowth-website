@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AcroGrowth — 10 Qualified Meetings / Month for B2B Leaders</title>
+  <title>AcroGrowth — 20 to 75+ Qualified Sales Calls in 60 Days</title>
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="favicon.png">
 
@@ -128,23 +128,63 @@
       padding: 120px 40px 96px;
       display: flex; align-items: flex-start;
       border-bottom: 1px solid var(--ink);
+      /* pointer field — driven by JS, safe defaults for no-JS / touch */
+      --mx: 74vw; --my: 30vh; --px: 0px; --py: 0px;
     }
-    .hero-dots {
+
+    /* 1 — even paper veil: flat directional tint, no blobs */
+    .hero-veil {
+      position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply;
+      background:
+        linear-gradient(168deg, rgba(206,190,152,.42) 0%, rgba(206,190,152,0) 52%),
+        linear-gradient(0deg, rgba(142,155,150,.22) 0%, rgba(142,155,150,0) 34%);
+    }
+
+    /* 2 — the grid */
+    .hero-grid {
       position: absolute; inset: 0; pointer-events: none;
-      background-image: radial-gradient(rgba(13,13,12,.12) 1px, transparent 1px);
-      background-size: 24px 24px;
-      mask-image: radial-gradient(ellipse 75% 70% at 78% 22%, black 0%, transparent 68%);
-      -webkit-mask-image: radial-gradient(ellipse 75% 70% at 78% 22%, black 0%, transparent 68%);
+      background-image:
+        repeating-linear-gradient(90deg, rgba(13,13,12,.15) 0 1px, transparent 1px 48px),
+        repeating-linear-gradient(0deg,  rgba(13,13,12,.15) 0 1px, transparent 1px 48px);
+      mask-image: radial-gradient(ellipse 90% 84% at 50% 44%, black 38%, transparent 86%);
+      -webkit-mask-image: radial-gradient(ellipse 90% 84% at 50% 44%, black 38%, transparent 86%);
+    }
+
+    /* 3 — same lattice, inked up, tracking the pointer (position only, no warp) */
+    .hero-glow {
+      position: absolute; top: 0; left: 0; width: 672px; height: 672px;
+      margin: -336px 0 0 -336px; pointer-events: none;
+      transform: translate3d(var(--mx), var(--my), 0);
+      background-image:
+        repeating-linear-gradient(90deg, rgba(13,13,12,.45) 0 1px, transparent 1px 48px),
+        repeating-linear-gradient(0deg,  rgba(13,13,12,.45) 0 1px, transparent 1px 48px);
+      background-position: calc(-1 * var(--mx)) calc(-1 * var(--my));
+      mask-image: radial-gradient(circle at 50% 50%, black 0%, rgba(0,0,0,.45) 44%, transparent 70%);
+      -webkit-mask-image: radial-gradient(circle at 50% 50%, black 0%, rgba(0,0,0,.45) 44%, transparent 70%);
+      will-change: transform;
+    }
+
+    /* 4 — pulses that run along the grid lines */
+    .hero-pulses {
+      position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+      mask-image: radial-gradient(ellipse 90% 84% at 50% 44%, black 38%, transparent 86%);
+      -webkit-mask-image: radial-gradient(ellipse 90% 84% at 50% 44%, black 38%, transparent 86%);
     }
     .hero-mark {
       position: absolute; right: -120px; bottom: -80px; width: 620px; opacity: .05;
       pointer-events: none; user-select: none; mix-blend-mode: multiply;
-      transform: rotate(-6deg);
+      transform: translate3d(var(--px), var(--py), 0) rotate(-6deg);
+      will-change: transform;
     }
     .hero-center {
       position: relative; z-index: 1;
       max-width: 1180px; margin: 0 auto; width: 100%;
       display: flex; flex-direction: column; align-items: center; text-align: center;
+    }
+    /* keeps the copy crisp no matter what the field is doing behind it */
+    .hero-center::before {
+      content: ''; position: absolute; inset: -8% -10% 40%; z-index: -1; pointer-events: none;
+      background: radial-gradient(ellipse 58% 60% at 50% 42%, rgba(246,244,239,.78), rgba(246,244,239,0) 72%);
     }
     .hero-badge {
       display: inline-flex; align-items: center; gap: 10px;
@@ -475,6 +515,7 @@
     }
     @media (max-width: 760px) {
       .hero-hed { font-size: clamp(26px, 7vw, 40px); }
+      .hero-glow { width: 480px; height: 480px; margin: -240px 0 0 -240px; }
     }
     @media (max-width: 600px) {
       .effort-col { padding: 30px 22px; }
@@ -505,15 +546,18 @@
 
   <!-- HERO -->
   <section id="hero">
-    <div class="hero-dots"></div>
+    <div class="hero-veil" aria-hidden="true"></div>
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <canvas class="hero-pulses" id="hero-pulses" aria-hidden="true"></canvas>
     <img class="hero-mark" src="logo.png" alt="" aria-hidden="true">
     <div class="inner">
       <div class="hero-center">
         <div class="hero-badge"><span class="dot"></span>For B2B Companies Over $1 Million In Annual Revenue</div>
         <h1 class="hero-hed">
-          <span class="row"><span>We Will Book You Qualified Meetings Every Month Using Cold Email On A Performance-Basis</span></span>
+          <span class="row"><span>Book 20 to 75+ qualified sales calls over the next 60 days. Guaranteed.</span></span>
         </h1>
-        <p class="hero-sub">Pay Per Qualified &amp; Shown Sales Meeting</p>
+        <p class="hero-sub">Performance-based cold email</p>
         <div class="hero-vsl">
           <iframe src="https://www.youtube.com/embed/BdBbVe6dbOA" title="AcroGrowth VSL" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
         </div>
@@ -674,7 +718,7 @@
               <span class="faq-q-text">How many meetings can I expect?</span>
               <span class="faq-icon"></span>
             </button>
-            <div class="faq-answer"><div class="faq-answer-inner">We target 10+ per month, depending on your ICP and market. You'll get a realistic forecast on the discovery call.</div></div>
+            <div class="faq-answer"><div class="faq-answer-inner">We target 20 to 75+ qualified sales calls over your first 60 days, depending on your ICP and market. You'll get a realistic forecast on the discovery call.</div></div>
           </div>
         </div>
       </div>
@@ -736,6 +780,99 @@
       });
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // ── Hero grid field ──
+    // The grid itself never moves or deforms. Two things animate on top of it:
+    // an inked-up patch that eases toward the pointer (drifting on its own when
+    // there's no pointer), and pulses travelling along grid lines.
+    (function heroGrid() {
+      const hero = document.getElementById('hero');
+      const cv = document.getElementById('hero-pulses');
+      if (!hero || !cv) return;
+      const ctx = cv.getContext('2d');
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const CELL = 48, COUNT = 11;
+      let w = 0, h = 0;
+      let cx = 0, cy = 0, tx = 0, ty = 0;   // glow: eased + target
+      let drift = Math.PI * .5, idle = true, running = false, raf = 0;
+      const pulses = [];
+
+      function size() {
+        w = hero.offsetWidth; h = hero.offsetHeight;
+        const dpr = Math.min(devicePixelRatio || 1, 2);
+        cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.lineWidth = 1;
+        if (!cx) { cx = tx = w * .72; cy = ty = h * .34; }
+      }
+
+      function reset(p) {
+        p.vertical = Math.random() < .5;
+        p.len = 110 + Math.random() * 190;
+        p.dir = Math.random() < .5 ? 1 : -1;
+        p.speed = .5 + Math.random() * 1.1;
+        p.alpha = .3 + Math.random() * .28;
+        const span = p.vertical ? h : w;
+        const across = p.vertical ? w : h;
+        p.line = Math.round(Math.random() * (across / CELL)) * CELL + .5;
+        p.pos = p.dir > 0 ? -p.len - Math.random() * span : span + p.len + Math.random() * span;
+        return p;
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        for (const p of pulses) {
+          const tail = p.pos, head = p.pos + p.len * p.dir;
+          const x0 = p.vertical ? p.line : tail, y0 = p.vertical ? tail : p.line;
+          const x1 = p.vertical ? p.line : head, y1 = p.vertical ? head : p.line;
+          const g = ctx.createLinearGradient(x0, y0, x1, y1);
+          g.addColorStop(0, 'rgba(13,13,12,0)');
+          g.addColorStop(.72, 'rgba(13,13,12,' + p.alpha.toFixed(3) + ')');
+          g.addColorStop(1, 'rgba(13,13,12,0)');
+          ctx.strokeStyle = g;
+          ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+        }
+      }
+
+      function frame() {
+        if (idle) {
+          drift += .0016;
+          tx = w * (.5 + .3 * Math.cos(drift));
+          ty = h * (.42 + .26 * Math.sin(drift * 1.3));
+        }
+        cx += (tx - cx) * .06;
+        cy += (ty - cy) * .06;
+        hero.style.setProperty('--mx', cx.toFixed(1) + 'px');
+        hero.style.setProperty('--my', cy.toFixed(1) + 'px');
+        hero.style.setProperty('--px', ((cx / w - .5) * -30).toFixed(1) + 'px');
+        hero.style.setProperty('--py', ((cy / h - .5) * -20).toFixed(1) + 'px');
+
+        for (const p of pulses) {
+          p.pos += p.speed * p.dir;
+          const span = p.vertical ? h : w;
+          if (p.dir > 0 ? p.pos - p.len > span : p.pos + p.len < 0) reset(p);
+        }
+        draw();
+        raf = requestAnimationFrame(frame);
+      }
+
+      hero.addEventListener('pointermove', e => {
+        const r = hero.getBoundingClientRect();
+        tx = e.clientX - r.left; ty = e.clientY - r.top; idle = false;
+      }, { passive: true });
+      hero.addEventListener('pointerleave', () => { idle = true; }, { passive: true });
+      addEventListener('resize', size, { passive: true });
+      addEventListener('load', size);          // hero height settles once fonts/iframe land
+
+      size();
+      if (reduce) return;
+      for (let i = 0; i < COUNT; i++) pulses.push(reset({}));
+      new IntersectionObserver(([e]) => {
+        if (e.isIntersecting && !running) { running = true; raf = requestAnimationFrame(frame); }
+        else if (!e.isIntersecting && running) { running = false; cancelAnimationFrame(raf); }
+      }, { threshold: 0 }).observe(hero);
+    })();
 
     // ── FAQ accordion ──
     function toggleFaq(btn) {
