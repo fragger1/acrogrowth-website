@@ -215,31 +215,32 @@
       max-width: 600px; margin: -26px auto 32px; text-wrap: balance;
       opacity: 0; animation: fadeUp .8s var(--ease) .55s forwards;
     }
-    /* client result: who it was on the left, what they got on the right */
-    .hero-result {
-      width: 100%; max-width: 1080px; margin-top: 60px; text-align: left;
-      display: grid; grid-template-columns: 5fr 7fr;
+    /* example inbox: replies on the left, what happened to each on the right */
+    .hero-inbox {
+      width: 100%; max-width: 1040px; margin-top: 58px; text-align: left;
       border: 1.5px solid var(--ink); border-radius: 20px; overflow: hidden;
-      background: #fdfcfa; color: var(--ink); text-decoration: none;
-      box-shadow: 8px 8px 0 rgba(13,13,12,.2);
-      opacity: 0; animation: fadeUp 1s var(--ease) .8s forwards;
+      background: #fdfcfa; box-shadow: 8px 8px 0 rgba(13,13,12,.2);
+      opacity: 0; animation: fadeUp 1s var(--ease) .75s forwards;
     }
-    .hr-client { padding: 36px 36px 34px; display: flex; flex-direction: column; align-items: flex-start; }
-    .hr-client img { display: block; width: 168px; height: auto; mix-blend-mode: multiply; margin-bottom: 26px; }
-    .hr-client h2 { font-size: 27px; font-weight: 750; line-height: 1.14; letter-spacing: -.025em; margin-bottom: 12px; text-wrap: balance; }
-    .hr-client p { font-size: 16px; line-height: 1.5; color: var(--ink-dim); margin-bottom: 26px; }
-    .hr-go { margin-top: auto; font-size: 16px; font-weight: 650; border-bottom: 1.5px solid var(--ink); padding-bottom: 3px; }
-    .hr-go .arrow { display: inline-block; transition: transform .25s var(--ease); }
-    .hero-result:hover .arrow { transform: translateX(4px); }
-    .hero-result:focus-visible { outline: 3px solid var(--ink); outline-offset: 5px; }
-    .hr-nums { background: var(--ink); color: var(--paper); display: grid; grid-template-columns: 1fr 1fr; }
-    .hr-num { padding: 26px 34px 28px; }
-    .hr-num.lead { grid-column: 1 / -1; padding-top: 32px; border-bottom: 1px solid var(--wline); }
-    .hr-num + .hr-num + .hr-num { border-left: 1px solid var(--wline); }
-    .hr-num b { display: block; font-size: 52px; font-weight: 780; line-height: 1; letter-spacing: -.02em; margin-bottom: 10px; }
-    .hr-num.lead b { font-size: clamp(100px, 12vw, 164px); line-height: .84; letter-spacing: -.035em; margin: 0 0 18px -.04em; }
-    .hr-num span { font-size: 16px; line-height: 1.4; color: rgba(246,244,239,.76); display: block; text-wrap: balance; }
-    .hr-num.lead span { font-size: 20px; color: var(--paper); }
+    .ib-head {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+      background: var(--ink); color: var(--paper); padding: 17px 28px;
+    }
+    .ib-head h2 { font-size: 20px; font-weight: 700; letter-spacing: -.015em; }
+    .ib-head span { font-size: 14px; color: rgba(246,244,239,.72); }
+    .ib-list { list-style: none; }
+    .ib-row {
+      display: grid; grid-template-columns: 200px 1fr 176px; gap: 24px; align-items: center;
+      padding: 17px 28px; border-top: 1px solid var(--line);
+    }
+    .ib-row:first-child { border-top: 0; }
+    .ib-who { font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
+    .ib-msg { font-size: 17px; line-height: 1.4; color: rgba(13,13,12,.74); }
+    .ib-state {
+      justify-self: end; white-space: nowrap; font-size: 15px; font-weight: 650;
+      padding: 8px 15px; border-radius: 100px; border: 1.5px solid var(--ink);
+    }
+    .ib-state.booked { background: var(--ink); color: var(--paper); }
     .hero-cta-row {
       display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap;
       opacity: 0; animation: fadeUp .8s var(--ease) .62s forwards;
@@ -537,15 +538,13 @@
     }
     @media (max-width: 760px) {
       .hero-what { margin-top: -28px; }
-      .hero-result { grid-template-columns: 1fr; margin-top: 48px; }
-      .hr-client { padding: 26px 24px; }
-      .hr-client img { width: 140px; margin-bottom: 20px; }
-      .hr-client h2 { font-size: 24px; }
-      .hr-num { padding: 22px 20px 24px; }
-      .hr-num.lead { padding: 28px 22px 24px; }
-      .hr-num b { font-size: 36px; }
-      .hr-num.lead b { font-size: 104px; }
-      .hr-num.lead span { font-size: 18px; }
+      .hero-inbox { margin-top: 46px; border-radius: 16px; }
+      .ib-head { padding: 15px 20px; flex-wrap: wrap; gap: 2px 14px; }
+      .ib-head h2 { font-size: 17px; white-space: nowrap; }
+      .ib-head span { font-size: 13px; white-space: nowrap; }
+      .ib-row:nth-child(n+4) { display: none; }
+      .ib-row { grid-template-columns: 1fr; gap: 6px; padding: 17px 20px 19px; }
+      .ib-state { justify-self: start; margin-top: 6px; font-size: 14px; padding: 6px 13px; }
       .hero-hed { font-size: clamp(26px, 7vw, 40px); }
       .hero-glow { width: 480px; height: 480px; margin: -240px 0 0 -240px; }
     }
@@ -556,7 +555,7 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
       .hero-hed .row > span { transform: none; }
-      .hero-badge, .hero-sub, .hero-cta-row, .hero-what, .hero-result, .hero-guarantee { opacity: 1; }
+      .hero-badge, .hero-sub, .hero-cta-row, .hero-what, .hero-inbox, .hero-guarantee { opacity: 1; }
       .slot.booked { transform: scale(1); }
     }
   </style>
@@ -596,19 +595,16 @@
           <a class="btn-primary" href="#book">Book a Discovery Call <span class="arrow">→</span></a>
         </div>
         <p class="hero-guarantee">If you decide not to take any meeting for any reason, <strong>you don't pay</strong> — fully on a month to month basis.</p>
-        <a class="hero-result" href="/case-studies">
-          <div class="hr-client">
-            <img src="midwest-roofing-logo.png" alt="Midwest Roofing Solutions" width="333" height="206">
-            <h2>A Kansas City roofer wanted more commercial roof inspections.</h2>
-            <p>We built the list, sent the emails, handled the replies and booked the inspections.</p>
-            <span class="hr-go">Read the case study <span class="arrow">→</span></span>
-          </div>
-          <div class="hr-nums">
-            <div class="hr-num lead"><b>$45k</b><span>job closed in the first week of outreach</span></div>
-            <div class="hr-num"><b>13</b><span>roof inspections booked in month one</span></div>
-            <div class="hr-num"><b>Lifetime</b><span>maintenance contract signed on top</span></div>
-          </div>
-        </a>
+        <div class="hero-inbox">
+          <div class="ib-head"><h2>Replies from your buyers</h2><span>Example inbox</span></div>
+          <ul class="ib-list">
+            <li class="ib-row"><span class="ib-who">Property manager</span><span class="ib-msg">Yes, send someone to look at the roof. Tuesday works.</span><span class="ib-state booked">Booked Tue 10:00</span></li>
+            <li class="ib-row"><span class="ib-who">Operations director</span><span class="ib-msg">Our current contract ends in March. Happy to talk.</span><span class="ib-state booked">Booked Wed 2:30</span></li>
+            <li class="ib-row"><span class="ib-who">CFO</span><span class="ib-msg">What would this look like across three locations?</span><span class="ib-state">We reply for you</span></li>
+            <li class="ib-row"><span class="ib-who">Practice owner</span><span class="ib-msg">Good timing, we were just talking about this.</span><span class="ib-state booked">Booked Thu 9:00</span></li>
+            <li class="ib-row"><span class="ib-who">Facilities manager</span><span class="ib-msg">Can we do a call later this week?</span><span class="ib-state booked">Booked Fri 11:00</span></li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
