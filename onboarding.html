@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>AcroGrowth onboarding form</title>
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f6f4ef;--card:#fffdf8;--gold:#f8b91c;--ink:#0d0d0c;--dim:rgba(13,13,12,.66);--line:rgba(13,13,12,.2);--bad:#a3260f}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Bricolage Grotesque',system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+.wrap{max-width:720px;margin:0 auto;padding:0 22px}
+header{background:var(--gold);border-bottom:1px solid var(--ink);padding:34px 0 40px}
+.brand{font-weight:750;font-size:19px;letter-spacing:-.02em;margin-bottom:34px}
+h1{font-size:clamp(34px,7vw,54px);font-weight:800;line-height:1;letter-spacing:-.03em;text-wrap:balance}
+header p{margin-top:16px;max-width:560px;font-size:18px}
+#bar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--ink)}
+#bar .wrap{display:flex;align-items:center;gap:16px;height:52px;font-size:15px;font-weight:600}
+#track{flex:1;height:8px;border:1px solid var(--ink);border-radius:9px;overflow:hidden;background:var(--card)}
+#fill{height:100%;width:0;background:var(--ink);transition:width .25s}
+#saved{color:var(--dim);font-weight:400}
+section{padding:44px 0 6px}
+h2{font-size:28px;font-weight:780;letter-spacing:-.025em;line-height:1.1;margin-bottom:22px}
+.q{margin-bottom:26px}
+label{display:block;font-weight:650;margin-bottom:8px;line-height:1.35}
+label i{font-style:normal;font-weight:400;color:var(--dim)}
+.pre{display:block;font-size:15px;color:var(--dim);margin:-4px 0 8px}
+textarea{width:100%;font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--ink);border-radius:12px;padding:12px 14px;min-height:78px;resize:vertical;display:block;overflow:hidden}
+textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.bad textarea{border-color:var(--bad);border-width:2px}
+.err{color:var(--bad);font-size:15px;font-weight:600;margin-top:6px}
+.go{display:inline-block;font:inherit;font-weight:700;font-size:18px;background:var(--ink);color:var(--paper);border:0;border-radius:99px;padding:15px 32px;cursor:pointer;text-decoration:none}
+.go[disabled]{opacity:.6;cursor:default}
+.end{padding:20px 0 90px}
+#msg{margin-top:14px;font-weight:600;color:var(--bad)}
+.panel{padding:70px 0 120px}
+.panel h2{font-size:clamp(32px,6vw,46px);margin-bottom:16px}
+.panel p{font-size:19px;margin-bottom:26px;max-width:560px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">AcroGrowth</div>
+  <h1 id="title">Onboarding form</h1>
+  <p id="intro">Fill this in before our onboarding call, so we can show up with your campaigns already drafted. Short answers are fine.</p>
+</div></header>
+<div id="bar" hidden><div class="wrap"><span id="count"></span><div id="track"><div id="fill"></div></div><span id="saved"></span></div></div>
+<main class="wrap">
+  <div class="panel" id="wait"><p>Loading your form.</p></div>
+  <form id="form" novalidate hidden></form>
+  <div class="panel" id="done" tabindex="-1" hidden><h2>Thank you, we have your answers.</h2><p id="next"></p><a class="go" id="book" rel="noopener" hidden>Book your onboarding call</a></div>
+</main>
+<script>
+const API='https://oinbyhfjffhgrucjwzkj.supabase.co/rest/v1/rpc/', KEY='sb_publishable_DaYb9b-YX65ElyfZjNA4iQ_QxQ88odT';
+// Same questions and keys as make_form.py. Third value true = needed before the call can happen.
+const Q=[["Who you want to reach",[
+["market","What is your target market? Industry, company size and area.",true],
+["buyers","Who exactly do you sell to? Think of your two or three best customers.",true],
+["avoid","Who do you refuse to sell to?"],
+["skip","Which companies should we never email? Include current customers.",true],
+["dream","Who are your dream customers? List up to 100 if you can."]]],
+["Your offer",[
+["services","What do you sell, and what should we lead with?",true],
+["pricing","What do you charge, and what is a typical job or deal worth?",true],
+["guarantee","Do you offer a guarantee? What is it?"],
+["why","Why do customers pick you over someone else?",true]]],
+["How you sell",[
+["process","Walk us through your sales process, from the first call to a signed deal.",true],
+["recordings","Can you share recordings or transcripts of sales calls that closed? Paste any links."],
+["qualified","What does a qualified prospect look like to you, in your own words?",true],
+["proof","Which case studies, free guides, sales videos or ads do you already have? Paste any links."]]],
+["Your past leads",[
+["old","Which of these can you send us? Calls booked but never closed, lost deals, people who signed up for something, past customers."],
+["crm","Which CRM do you use? If you don't have one, what stages does a lead go through?"]]],
+["Working together",[
+["contact","Who is our main contact? Name, email and mobile.",true],
+["backup","Who is our backup contact if we can't reach you?"],
+["calendar","What is your booking link for the calls we set up? If you don't have one, tell us which days and times work."],
+["goal","What is your goal for cold email, and why does it matter to you now?",true]]]];
+const $=i=>document.getElementById(i), token=(new URLSearchParams(location.search).get('c')||'').trim(), store='acro-onboarding-'+token;
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const rpc=async(f,b)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);try{const r=await fetch(API+f,{method:'POST',signal:c.signal,headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(b)});if(!r.ok)throw Error(r.status);return await r.json()}finally{clearTimeout(t)}};
+const boxes=()=>[...document.querySelectorAll('textarea')];
+const grow=a=>{a.style.height='auto';a.style.height=a.scrollHeight+3+'px'};
+const answers=()=>Object.fromEntries(boxes().map(a=>[a.id,a.value.trim()]).filter(x=>x[1]));
+function count(){const n=boxes().filter(a=>a.value.trim()).length,t=boxes().length;$('count').textContent=n+' of '+t+' answered';$('fill').style.width=100*n/t+'%'}
+function panel(text){$('wait').hidden=false;$('wait').firstElementChild.textContent=text}
+function finish(r){$('form').hidden=$('bar').hidden=$('wait').hidden=true;$('intro').hidden=true;$('done').hidden=false;
+  const u=r&&r.booking_url;const ok=typeof u==='string'&&u.startsWith('https://');
+  $('next').textContent=(r&&r.after_text)||(ok?'Last step: pick a time for your onboarding call. We will come with your campaigns already drafted.':'We will email you shortly with times for your onboarding call, and come with your campaigns already drafted.');
+  if(ok){$('book').href=u;$('book').hidden=false}
+  scrollTo(0,0);$('done').focus({preventScroll:true})}
+function build(d){
+  $('title').textContent=d.company+' onboarding form';
+  const pre=d.prefill||{};let local={};try{local=JSON.parse(localStorage.getItem(store)||'{}')}catch(e){}
+  if(Object.keys(pre).length)$('intro').textContent='Fill this in before our onboarding call, so we can show up with your campaigns already drafted. We filled in what you already told us, so change anything that looks wrong.';
+  for(const[h,qs]of Q){const s=el('section',{},el('h2',{textContent:h}));
+    for(const[k,q,need]of qs){const lab=el('label',{htmlFor:k,textContent:q+' '});if(!need)lab.append(el('i',{textContent:'(optional)'}));
+      const a=el('textarea',{id:k,rows:2,maxLength:20000,required:!!need,value:k in local?local[k]:pre[k]||''});
+      const w=el('div',{className:'q'},lab);if(pre[k])w.append(el('span',{className:'pre',textContent:'From our call. Is this right?'}));w.append(a);
+      a.addEventListener('input',()=>{grow(a);count();w.classList.remove('bad');w.querySelector('.err')?.remove();a.removeAttribute('aria-invalid');
+        try{localStorage.setItem(store,JSON.stringify(Object.fromEntries(boxes().map(b=>[b.id,b.value]))));$('saved').textContent='Saved on this device'}catch(e){}});
+      s.append(w)}
+    $('form').append(s)}
+  $('form').append(el('div',{className:'end'},el('button',{type:'submit',className:'go',id:'send',textContent:'Send my answers'}),el('div',{id:'msg',role:'alert'})));
+  $('wait').hidden=true;$('form').hidden=$('bar').hidden=false;boxes().forEach(grow);count()}
+$('form').addEventListener('submit',async e=>{e.preventDefault();$('msg').textContent='';
+  const miss=boxes().filter(a=>a.required&&!a.value.trim());
+  for(const a of miss){const w=a.parentElement;w.classList.add('bad');a.setAttribute('aria-invalid','true');if(!w.querySelector('.err'))w.append(el('div',{className:'err',textContent:'We need this one before the call.'}))}
+  if(miss.length){$('msg').textContent=miss.length===1?'One answer is still missing.':miss.length+' answers are still missing.';miss[0].scrollIntoView({block:'center'});miss[0].focus({preventScroll:true});return}
+  $('send').disabled=true;$('send').textContent='Sending';
+  try{const r=await rpc('onboarding_submit',{t:token,a:answers()});try{localStorage.removeItem(store)}catch(e){}finish(r)}
+  catch(e){$('msg').textContent='That did not go through. Your answers are still here, so please try again.';$('send').disabled=false;$('send').textContent='Send my answers'}});
+(async()=>{if(!token)return panel('This link is missing its last part. Please open the full link from your email, or reply to it and we will send a new one.');
+  try{const d=await rpc('onboarding_open',{t:token});if(!d)return panel('We could not find this form. Please reply to our email and we will send you a new link.');d.submitted?finish(d):build(d)}
+  catch(e){panel('The form did not load. Please refresh the page, or reply to our email.')}})();
+</script>
+</body>
+</html>
